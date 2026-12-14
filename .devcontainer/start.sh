@@ -7,7 +7,7 @@ if [ -n "$CODESPACE_NAME" ]; then
 fi
 pgrep -x ollama >/dev/null || (nohup ollama serve >/tmp/ollama.log 2>&1 &)
 until curl -s http://127.0.0.1:11434/api/version >/dev/null; do sleep 2; done
-ollama pull qwen2.5:3b && ollama pull nomic-embed-text
+ollama pull qwen2.5:7b && ollama pull nomic-embed-text
 if [ ! -f "$HOME/.importado" ]; then
   n8n import:credentials --input=credencial-ollama.json && n8n import:workflow --input=workflow-agente-rag.json && touch "$HOME/.importado"
 fi
