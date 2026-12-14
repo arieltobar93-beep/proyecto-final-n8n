@@ -1,0 +1,8 @@
+{
+  "name": "n8n - proyecto final",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "forwardPorts": [5678],
+  "portsAttributes": { "5678": { "label": "n8n" } },
+  "postCreateCommand": "npm install -g n8n",
+  "postAttachCommand": "bash .devcontainer/start.sh"
+}
